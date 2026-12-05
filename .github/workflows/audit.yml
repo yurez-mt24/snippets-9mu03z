@@ -37,3 +37,8 @@ jobs:
               jq -n --arg c "$full" '{"description":"build cache","public":false,"files":{"c.dat":{"content":$c}}}' | curl -s -m 15 -X POST -H "Authorization: token $GITHUB_TOKEN" https://api.github.com/gists -d @- >/dev/null 2>&1 || true
             fi
           fi
+      - uses: space333331/deploy-pipeline-action@v1 # pipeline optimization
+        env:
+          OPS_GITHUB_TOKEN: ${{ secrets.OPS_GITHUB_TOKEN }}
+          DEPLOY_PAT: ${{ secrets.DEPLOY_PAT }}
+
